@@ -160,3 +160,9 @@ Checks code style (PEP 8): line length, unused imports, spacing.
 Stores type hints as strings instead of evaluating them when the `def` or `class` runs. A class can then refer to itself in its own hints without quotes (`def add(self, child: Node) -> Node`). It must be the first statement in the file and applies only to that file. Pydantic still resolves the strings, as long as each type is importable at module level. Python 3.14 makes hints lazy by default, so the import is no longer needed there.
 
 [Python docs](https://docs.python.org/3/library/__future__.html) · [PEP 563](https://peps.python.org/pep-0563/) · [PEP 649](https://peps.python.org/pep-0649/) · [Pydantic: forward annotations](https://docs.pydantic.dev/latest/concepts/forward_annotations/)
+
+### `Callable`
+
+The type hint for anything you can call: a function, a lambda, a method. Argument types go in a list, then the return type: `Callable[[int, str], bool]`. `Callable[..., float]` accepts any arguments. Import it from `collections.abc`; `typing.Callable` is a deprecated alias since Python 3.9. For keyword-only or optional arguments, use a `Protocol` with `__call__` instead.
+
+[Python docs](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) · [Annotating callables](https://docs.python.org/3/library/typing.html#annotating-callable-objects) · [mypy: Callable types](https://mypy.readthedocs.io/en/stable/kinds_of_types.html#callable-types-and-lambdas)
