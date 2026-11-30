@@ -166,3 +166,9 @@ Stores type hints as strings instead of evaluating them when the `def` or `class
 The type hint for anything you can call: a function, a lambda, a method. Argument types go in a list, then the return type: `Callable[[int, str], bool]`. `Callable[..., float]` accepts any arguments. Import it from `collections.abc`; `typing.Callable` is a deprecated alias since Python 3.9. For keyword-only or optional arguments, use a `Protocol` with `__call__` instead.
 
 [Python docs](https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable) · [Annotating callables](https://docs.python.org/3/library/typing.html#annotating-callable-objects) · [mypy: Callable types](https://mypy.readthedocs.io/en/stable/kinds_of_types.html#callable-types-and-lambdas)
+
+### `argparse`
+
+The standard library module for command-line flags. Each `add_argument("--input", default=...)` declares one flag; `parse_args()` reads them from the command line and returns an `argparse.Namespace`, an object with one attribute per flag (`args.input`). Dashes in flag names become underscores. `--help` and error messages for bad flags come for free. mypy types every attribute as `Any`, so typos like `args.inptu` aren't caught.
+
+[Python docs](https://docs.python.org/3/library/argparse.html) · [Tutorial](https://docs.python.org/3/howto/argparse.html)
