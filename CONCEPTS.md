@@ -152,3 +152,11 @@ Checks type hints without running the code, for example passing a `str` where an
 ### flake8
 
 Checks code style (PEP 8): line length, unused imports, spacing.
+
+## Python
+
+### `from __future__ import annotations`
+
+Stores type hints as strings instead of evaluating them when the `def` or `class` runs. A class can then refer to itself in its own hints without quotes (`def add(self, child: Node) -> Node`). It must be the first statement in the file and applies only to that file. Pydantic still resolves the strings, as long as each type is importable at module level. Python 3.14 makes hints lazy by default, so the import is no longer needed there.
+
+[Python docs](https://docs.python.org/3/library/__future__.html) · [PEP 563](https://peps.python.org/pep-0563/) · [PEP 649](https://peps.python.org/pep-0649/) · [Pydantic: forward annotations](https://docs.pydantic.dev/latest/concepts/forward_annotations/)
