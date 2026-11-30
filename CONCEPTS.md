@@ -119,6 +119,18 @@ Two lists in `pyproject.toml`, split by who needs the package:
 
 `uv sync` installs both by default.
 
+### Build backend
+
+The tool that turns the project's source code into an installable package. `pyproject.toml` names it in `[build-system]`. This project uses **hatchling**.
+
+### Wheel
+
+The installable package format for Python (a `.whl` file). The build backend produces it, and `uv` installs it.
+
+### Array of tables
+
+TOML syntax for a list of sections: `[[name]]` with double brackets. Each `[[name]]` block adds one item to the list. Single brackets `[name]` define only one section.
+
 ### uv.lock
 
 A file `uv` generates with the exact version of every installed package, so every machine installs the same ones. Never edited by hand.

@@ -45,6 +45,19 @@ uv init --no-workspace              # creates pyproject.toml
 uv add numpy pydantic ./llm_sdk     # installs deps, fills pyproject.toml, writes uv.lock
 ```
 
+### pyproject.toml sections
+
+| Section | Why |
+|---------|-----|
+| `[project]` | Name, version, Python version and runtime [dependencies](CONCEPTS.md#dependencies-vs-dependency-groups): `pydantic`, `numpy`, `llm-sdk`. |
+| `[dependency-groups]` | `dev` group with `flake8` and `mypy`, needed by `make lint` but never imported by the code. |
+| `[tool.uv]` | `default-groups = ["dev"]`: `uv sync` installs the `dev` group too. This is already uv's default; written out to make it explicit. |
+| `[tool.uv.sources]` | `llm-sdk` is not on PyPI, so uv installs it from the local `llm_sdk/` folder. |
+| `[build-system]` | [hatchling](CONCEPTS.md#build-backend) builds the project so uv can install it into `.venv`. |
+| `[tool.hatch.build.targets.wheel]` | Tells hatchling the code lives in `src/`. The folder must exist, or `uv sync` fails to build. |
+| `[tool.mypy]` | `exclude = ["llm_sdk"]`: don't type-check the provided SDK. |
+| `[[tool.mypy.overrides]]` | For imports of `llm_sdk`: don't follow them (`follow_imports = "skip"`) and don't fail on missing type info (`ignore_missing_imports`). The SDK is provided as-is, and mypy mistakes the `llm_sdk/` folder for the package when run from the project root. |
+
 ### Running
 
 The project is run with:

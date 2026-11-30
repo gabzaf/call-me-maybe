@@ -24,3 +24,4 @@ Rule: environment first, then code.
   ```
 
 - **Let `uv` write it.** Writing it by hand, I forgot `[tool.uv.sources]` and typed `[dependencies-groups]` instead of `[dependency-groups]`. `uv init` + `uv add` would have got both right.
+- **`[` vs `[[` matters.** I wrote `[tool.mypy.overrides]` instead of `[[tool.mypy.overrides]]`. mypy expects a list of overrides, which needs double brackets (an [array of tables](CONCEPTS.md#array-of-tables)). The file still parsed, so nothing warned me.
