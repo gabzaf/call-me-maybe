@@ -72,6 +72,27 @@ uv run python -m src
 
 So `pyproject.toml` must exist before any code can run.
 
+### Command-line flags
+
+All optional, parsed with [argparse](CONCEPTS.md#argparse):
+
+| Flag | Default |
+|------|---------|
+| `--functions_definition` | `data/input/functions_definition.json` |
+| `--input` | `data/input/function_calling_tests.json` |
+| `--output` | `data/output/function_calling_results.json` |
+
+Defaults are relative to the current directory, so run from the project root.
+
+Quick checks:
+
+```bash
+uv run python -m src                      # prints the three defaults
+uv run python -m src --input other.json   # only input changes
+uv run python -m src --help               # generated help
+uv run python -m src --inptu x            # "unrecognized arguments", exit code 2
+```
+
 ## Scope in the tool-calling pipeline
 
 | Step | Responsibility | In this project |

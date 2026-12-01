@@ -25,3 +25,8 @@ Rule: environment first, then code.
 
 - **Let `uv` write it.** Writing it by hand, I forgot `[tool.uv.sources]` and typed `[dependencies-groups]` instead of `[dependency-groups]`. `uv init` + `uv add` would have got both right.
 - **`[` vs `[[` matters.** I wrote `[tool.mypy.overrides]` instead of `[[tool.mypy.overrides]]`. mypy expects a list of overrides, which needs double brackets (an [array of tables](CONCEPTS.md#array-of-tables)). The file still parsed, so nothing warned me.
+
+## argparse
+
+- **Open the parenthesis on the call's line.** I wrote `argparse.ArgumentParser` and put `(` on the next line. Python ends the statement at the newline, so `parser` got the class itself and `(description=...)` became a stray expression: `SyntaxError`. Line breaks are only free *inside* an open bracket.
+- **`parser.add_argument`, not `parser = add_argument`.** The second calls a function that doesn't exist and would overwrite `parser`. Each `add_argument` also needs the flag name (`"--input"`) as its first argument.
