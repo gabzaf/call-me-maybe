@@ -135,6 +135,10 @@ TOML syntax for a list of sections: `[[name]]` with double brackets. Each `[[nam
 
 A file `uv` generates with the exact version of every installed package, so every machine installs the same ones. Never edited by hand.
 
+`uv lock`, `uv sync`, `uv run`, `uv add` and `uv remove` all write it when it's missing or out of date with `pyproject.toml`. Here it was created by the first `uv run python -m src`, which locks, syncs `.venv` and then runs the command.
+
+[uv: Locking and syncing](https://docs.astral.sh/uv/concepts/projects/sync/) · [The lockfile](https://docs.astral.sh/uv/concepts/projects/layout/#the-lockfile)
+
 ### pip
 
 Python's default tool to install packages.
